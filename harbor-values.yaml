@@ -1,0 +1,24 @@
+expose:
+  type: nodePort
+  nodePort:
+    ports:
+      http:
+        nodePort: 30080
+  tls:
+    enabled: false
+
+externalURL: http://192.168.56.40:30080
+
+persistence:
+  enabled: false
+
+harborAdminPassword: Harbor12345
+
+database:
+  type: internal
+
+redis:
+  type: internal
+
+trivy:
+  enabled: false

@@ -1,0 +1,10 @@
+server:
+  service:
+    type: NodePort
+    nodePortHttp: 30080
+    nodePortHttps: 30443
+
+configs:
+  params:
+    server.insecure: true
+# password: 84th4GZNQuDwToen

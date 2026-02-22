@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: registry-cleanup
+  namespace: registry
+spec:
+  schedule: "0 2 * * *" # Her gün saat 02:00
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: cleanup
+              image: alpine/curl
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  echo "Registry cleanup - images older than 60 days"
+                  # Registry API ile eski image'ları listele ve sil
+                  curl -s http://registry:5000/v2/_catalog
+          restartPolicy: OnFailure

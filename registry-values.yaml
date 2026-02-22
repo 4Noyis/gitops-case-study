@@ -1,0 +1,7 @@
+service:
+  type: NodePort
+  nodePort: 30500
+
+persistence:
+  enabled: true
+  size: 5Gi
